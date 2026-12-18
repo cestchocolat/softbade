@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { categoryHubArticles, getBlogCategory } from "./categories";
+import { waveOneArticles } from "./waveOneArticles";
 
 type CategoryHubPageProps = {
   slug: string;
@@ -8,7 +9,10 @@ type CategoryHubPageProps = {
 
 export function CategoryHubPage({ slug }: CategoryHubPageProps) {
   const category = getBlogCategory(slug);
-  const articles = categoryHubArticles.filter((article) => article.categoryHub === slug);
+  const archive = categoryHubArticles.filter((article) => article.categoryHub === slug);
+  const articles = slug === "tool-roundups"
+    ? [...waveOneArticles.map((article) => ({ ...article, readTime: "2 min read" })), ...archive]
+    : archive;
 
   if (!category || articles.length === 0) {
     notFound();

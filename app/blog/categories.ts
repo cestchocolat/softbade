@@ -1,8 +1,10 @@
+import { waveOneArticles } from "./waveOneArticles";
+
 export const blogCategories = [
   {
     title: "Tool Roundups",
     href: "/blog/tool-roundups",
-    count: "8 Articles",
+    count: `${8 + waveOneArticles.length} Articles`,
     description:
       "Discover curated collections of the best AI and SaaS tools for content creation, marketing, productivity, business growth, and modern digital workflows.",
     image:

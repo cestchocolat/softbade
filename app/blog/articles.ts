@@ -1,4 +1,5 @@
 import { categoryHubArticles, type CategoryArticleInput } from "./categories";
+import { waveOneArticles, type EditorialBody } from "./waveOneArticles";
 
 export type Article = {
   slug: string;
@@ -20,6 +21,7 @@ export type Article = {
   mistakes: string[];
   metrics: string[];
   tags?: string[];
+  editorial?: EditorialBody;
 };
 
 function buildCategoryArticle(input: CategoryArticleInput): Article {
@@ -731,10 +733,18 @@ export const articles: Article[] = [
     metrics: ["time to kickoff", "asset collection completion", "approval delays", "client satisfaction", "internal handoff quality"],
   },
   ...categoryHubArticles.map(buildCategoryArticle),
+  ...waveOneArticles.map((article) => ({
+    ...article,
+    promise: article.excerpt,
+    workflow: [],
+    evaluation: [],
+    mistakes: [],
+    metrics: [],
+  })),
 ];
 
 export const featuredArticles = articles.slice(0, 3);
-export const latestArticles = articles.slice(3, 27);
+export const latestArticles = [...articles.filter((article) => article.editorial), ...articles.slice(3, 27)];
 
 export function getArticle(slug: string) {
   return articles.find((article) => article.slug === slug);
