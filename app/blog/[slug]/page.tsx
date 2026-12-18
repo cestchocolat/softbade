@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { articles, getArticle, type Article } from "../articles";
+import { getToolProfile } from "../../tools/toolData";
 import {
   getArticlesForTopic,
   getPrimaryTopicForArticle,
@@ -13,7 +14,6 @@ function EditorialContent({ article }: { article: Article }) {
 
   return (
     <>
-      <p>{article.context}</p>
       <nav className="article-toc" aria-labelledby="toc-heading">
         <h2 id="toc-heading">Table of Contents</h2>
         <ol>
@@ -26,8 +26,10 @@ function EditorialContent({ article }: { article: Article }) {
       {editorial.sections.map((section, index) => (
         <section key={section.title} id={`editorial-${index + 1}`}>
           <h2>{section.title}</h2>
-          {section.paragraphs.map(({ lead, text }) => (
-            <p key={text}>
+          {section.paragraphs.map(({ lead, text, heading }) => (
+            <div className={section.title === "Step-by-step workflow" && heading ? "article-step" : undefined} key={text}>
+              {heading && <h3>{heading}</h3>}
+              <p>
               {lead && (
                 <strong>
                   {lead.href
@@ -36,7 +38,8 @@ function EditorialContent({ article }: { article: Article }) {
                 </strong>
               )}
               {text}
-            </p>
+              </p>
+            </div>
           ))}
         </section>
       ))}
@@ -123,6 +126,28 @@ export default async function ArticlePage({ params }: PageProps) {
         .slice(0, 3)
     : [];
   const topicTools = primaryTopic ? getToolsForTopic(primaryTopic.slug).slice(0, 3) : [];
+  const editorialToolSlugs = article.editorial
+    ? [...new Set([
+        ...article.editorial.sections.flatMap((section) =>
+          section.paragraphs.flatMap((paragraph) =>
+            paragraph.lead?.href?.startsWith("/tools/") ? [paragraph.lead.href.slice(7)] : []
+          )
+        ),
+        ...article.editorial.extraTools.map((tool) => tool.href.slice(7)),
+      ])]
+    : [];
+  const relatedTools = article.editorial
+    ? editorialToolSlugs.flatMap((slug) => {
+        const tool = getToolProfile(slug);
+        return tool ? [tool] : [];
+      })
+    : topicTools;
+  const relatedContent = article.editorial
+    ? article.editorial.relatedArticles.flatMap((slug) => {
+        const item = getArticle(slug);
+        return item && item.slug !== article.slug ? [item] : [];
+      })
+    : topicArticles.length > 0 ? topicArticles : related;
 
   return (
     <main className="blog-page">
@@ -133,7 +158,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
         <header className="seo-article-hero">
           <div className="article-meta seo-article-meta">
-            <a href={primaryTopic ? `/topics/${primaryTopic.slug}` : "/blog"}>{article.category}</a>
+            <a href={article.editorial ? "/blog/tool-roundups" : primaryTopic ? `/topics/${primaryTopic.slug}` : "/blog"}>{article.category}</a>
             <time dateTime={article.dateTime}>{article.date}</time>
           </div>
 
@@ -332,7 +357,7 @@ export default async function ArticlePage({ params }: PageProps) {
         )}
 
         <section className="related-articles" aria-labelledby="related-heading">
-          {primaryTopic ? (
+          {primaryTopic && !article.editorial ? (
             <>
               <h2>Related Topic</h2>
               <div className="topic-tags">
@@ -341,11 +366,11 @@ export default async function ArticlePage({ params }: PageProps) {
             </>
           ) : null}
 
-          {topicTools.length > 0 ? (
+          {relatedTools.length > 0 ? (
             <>
               <h2>Related Tools</h2>
               <div className="related-grid">
-                {topicTools.map((tool) => (
+                {relatedTools.map((tool) => (
                   <a key={tool.slug} href={`/tools/${tool.slug}`} className="related-card">
                     <span>{tool.categories[0]}</span>
                     <h3>{tool.name}</h3>
@@ -358,7 +383,7 @@ export default async function ArticlePage({ params }: PageProps) {
 
           <h2 id="related-heading">Related Articles</h2>
           <div className="related-grid">
-            {(topicArticles.length > 0 ? topicArticles : related).map((item) => (
+            {relatedContent.map((item) => (
               <a key={item.slug} href={`/blog/${item.slug}`} className="related-card">
                 <span>{item.category}</span>
                 <h3>{item.title}</h3>
