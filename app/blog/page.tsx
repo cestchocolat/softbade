@@ -3,6 +3,7 @@ import { blogCategories } from "./categories";
 import { featuredArticles, latestArticles, topicSlug } from "./articles";
 import { getPrimaryTopicForArticle } from "../topics/topicData";
 import type { Metadata } from "next";
+import LatestArticles from "./LatestArticles";
 
 export const metadata: Metadata = {
   title: "Softbade Blog | AI Tools, SaaS Guides, Workflows and Reviews",
@@ -39,7 +40,7 @@ const popularTopics = [
 
 export default function BlogPage() {
   return (
-    <main className="blog-page">
+    <main className="blog-page blog-content-page blog-home-page about-gradient-page">
       <header className="blog-hero">
         <p className="blog-kicker">Softbade Blog</p>
         <h1 className="blog-title">Ideas, guides, and tool stacks for smarter work</h1>
@@ -51,7 +52,7 @@ export default function BlogPage() {
 
       <section className="blog-section blog-featured" aria-labelledby="featured-articles">
         <div className="blog-section-header">
-          <p className="blog-section-kicker">Editor's Picks</p>
+          <p className="blog-section-kicker">Editor&apos;s Picks</p>
           <h2 id="featured-articles">Featured Articles</h2>
           <p>
             Deep dives and practical guides for choosing better AI tools, evaluating
@@ -122,29 +123,11 @@ export default function BlogPage() {
           </p>
         </div>
 
-        <div className="latest-grid">
-          {latestArticles.map((article) => (
-            <article key={article.slug} className="latest-card">
-              <a
-                href={`/blog/${article.slug}`}
-                className="latest-image-link"
-                aria-label={article.title}
-              >
-                <img src={article.image} alt="" className="latest-image" />
-              </a>
-              <div className="latest-content">
-                <div className="article-meta">
-                  <a href={getPrimaryTopicForArticle(article) ? `/topics/${getPrimaryTopicForArticle(article)?.slug}` : "/blog"}>{article.category}</a>
-                  <time dateTime={article.dateTime}>{article.date}</time>
-                </div>
-                <h3>
-                  <a href={`/blog/${article.slug}`}>{article.title}</a>
-                </h3>
-                <p>{article.excerpt}</p>
-              </div>
-            </article>
-          ))}
-        </div>
+        <LatestArticles articles={latestArticles.map((article) => {
+          const { slug, title, image, category, date, dateTime, excerpt } = article;
+          const topic = getPrimaryTopicForArticle(article);
+          return { slug, title, image, category, date, dateTime, excerpt, topicHref: topic ? `/topics/${topic.slug}` : "/blog" };
+        })} />
       </section>
 
       <section className="blog-section topics-section" aria-labelledby="popular-topics">

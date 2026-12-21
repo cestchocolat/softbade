@@ -1,3 +1,5 @@
+import phase4Profiles from "./phase4Profiles.json";
+
 export type ToolProfile = {
   slug: string;
   name: string;
@@ -238,7 +240,7 @@ function alternativeToolSlug(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-export const toolProfiles: ToolProfile[] = [
+const existingToolProfiles: ToolProfile[] = [
   {
     slug: "chatgpt",
     name: "ChatGPT",
@@ -260,6 +262,7 @@ export const toolProfiles: ToolProfile[] = [
         teamPlan: "Business — $25/user/month\n$20/user/month billed annually",
         enterprisePlan: "Contact sales",
         pricingVerified: "August 2026",
+        pricingNote: "The Go price is the U.S. reference in USD; local prices and availability can differ.",
       },
       platform: {
         web: true,
@@ -2753,6 +2756,7 @@ export const toolProfiles: ToolProfile[] = [
         teamPlan: "Unlimited users",
         enterprisePlan: "Not available",
         pricingVerified: "August 2026",
+        pricingNote: "Published dollar rate for the bundle; currency, promotions and billing term may change at checkout.",
       },
       platform: { web: true, ios: false, android: false, apiAccess: true },
       quickFacts: {
@@ -3195,6 +3199,7 @@ export const toolProfiles: ToolProfile[] = [
           teamPlan: "€667/month billed annually, <100 employees",
           enterprisePlan: "Custom pricing",
           pricingVerified: "August 2026",
+          pricingNote: "The official public cloud price schedule is denominated in EUR; a separate U.S. dollar rate was not verified. The EUR rates are retained without conversion.",
         },
       platform: { web: true, ios: false, android: false, apiAccess: true },
       quickFacts: {
@@ -4173,6 +4178,7 @@ export const toolProfiles: ToolProfile[] = [
           teamPlan: "Build / Grow are location/module-based business offerings",
           enterprisePlan: "Contact sales",
           pricingVerified: "August 2026",
+          pricingNote: "U.S. pricing requires a vendor quote. Charges depend on locations, modules and contract scope; no public fixed US rate was found.",
         },
       platform: { web: true, ios: false, android: false, apiAccess: false },
       quickFacts: {
@@ -4527,9 +4533,10 @@ export const toolProfiles: ToolProfile[] = [
           startingPrice: "Starter — $19 monthly / $15.58 per month paid annually",
           annualBilling: "Starter $15.58\nMarketer $48.38\nCreator $56.58 per month paid annually",
           monthlyBilling: "Starter $19\nMarketer $59\nCreator $69",
-          teamPlan: "Region-specific pricing",
+          teamPlan: "Starter, Marketer and Creator offer plan-dependent multi-user access",
           enterprisePlan: "Custom pricing",
           pricingVerified: "August 2026",
+          pricingNote: "Published dollar rates for the stated starting list size; local tax and checkout pricing may differ.",
         },
       platform: { web: true, ios: true, android: true, apiAccess: true },
       quickFacts: {
@@ -4994,15 +5001,17 @@ export const toolProfiles: ToolProfile[] = [
       "Explore ActiveCampaign features, pricing, marketing automation use cases, pros and cons, alternatives, FAQs, and related Softbade resources.",
     canonicalUrl: "https://softbade.com/tools/activecampaign",
     websiteUrl: "https://www.activecampaign.com",
-    pricingSummary: "Free trial; no universal permanent free plan Starter / Plus / Pro / Enterprise exist; exact prices depend on contacts, product bundle and currency Plus / Pro support teams and automation Enterprise — custom / dynamic",
+    pricingSummary: "USD annual starting rates at 1,000 contacts: Starter $15, Plus $49, Pro $79 and Enterprise $145/month.",
     actionCard: {
       pricing: {
-        freePlan: "No — free trial available",
-        startingPrice: "From $15/month · 1,000 contacts",
-        monthlyBilling: "Starter — $15/month\nPlus — $49/month\nPro — $79/month\n1,000 contacts",
-        teamPlan: "Not available",
-        enterprisePlan: "Contact sales",
-        pricingVerified: "August 2026",
+        freePlan: "No — 14-day free trial",
+        startingPrice: "Starter from $15/month billed annually at 1,000 contacts",
+        monthlyBilling: "Monthly subscriptions available; use official calculator for the selected contact count.",
+        teamPlan: "Plus, Pro and Enterprise tiers",
+        enterprisePlan: "From $145/month billed annually at 1,000 contacts; custom larger deployments",
+        pricingVerified: "December 2026",
+        annualBilling: "Starter $15; Plus $49; Pro $79; Enterprise $145/month, billed annually at 1,000 contacts.",
+        pricingNote: "USD reference at 1,000 contacts; billing currency, contact count, plan and channel selection affect the total. The free trial allows up to 100 contacts and 100 email sends.",
       },
       platform: { web: true, ios: true, android: true, apiAccess: true },
       quickFacts: {
@@ -5061,23 +5070,23 @@ export const toolProfiles: ToolProfile[] = [
     pricing: [
       {
         plan: "Starter",
-        price: "$15/month",
-        details: "Reference price for 1,000 contacts. Final pricing scales with contact count.",
+        price: "From $15/month billed annually",
+        details: "1,000-contact reference; final pricing scales with contact count.",
       },
       {
         plan: "Plus",
-        price: "$49/month",
+        price: "From $49/month billed annually",
         details: "Reference price for 1,000 contacts. Includes broader automation and CRM capabilities.",
       },
       {
         plan: "Pro",
-        price: "$79/month",
+        price: "From $79/month billed annually",
         details: "Reference price for 1,000 contacts. Includes advanced automation and optimization capabilities.",
       },
       {
         plan: "Enterprise",
-        price: "Contact sales",
-        details: "Custom requirements and larger deployments.",
+        price: "From $145/month billed annually",
+        details: "1,000-contact reference; custom larger deployments.",
       },
     ],
     screenshots: [],
@@ -5468,14 +5477,17 @@ export const toolProfiles: ToolProfile[] = [
       "Explore Monday.com features, pricing, project management use cases, pros and cons, alternatives, FAQs, and related Softbade productivity resources.",
     canonicalUrl: "https://softbade.com/tools/monday-com",
     websiteUrl: "https://monday.com",
-    pricingSummary: "Free — $0 for up to 2 seats Basic starts at $9/seat/month billed annually on the current public page Standard / Pro are team tiers Enterprise — custom",
+    pricingSummary: "Work management Free up to two seats; USD annual seat rates from $9; Enterprise custom.",
     actionCard: {
       pricing: {
           freePlan: "Free — for up to 2 seats",
-          startingPrice: "Basic starts at $9/seat/month billed annually on the current public page",
+          startingPrice: "Basic — $9/seat/month billed annually",
           teamPlan: "Standard / Pro are team tiers",
           enterprisePlan: "Custom pricing",
-          pricingVerified: "August 2026",
+          pricingVerified: "December 2026",
+          annualBilling: "Basic $9; Standard $12; Pro $19 per seat/month billed annually",
+          monthlyBilling: "Monthly billing is available; final amounts shown at checkout.",
+          pricingNote: "Public USD seat-rate reference for work management; the billing country, team size, taxes and AI credits affect the final price. Eligible new subscriptions require an AI credit bucket alongside seat charges.",
         },
       platform: { web: true, ios: true, android: true, apiAccess: true },
       quickFacts: {
@@ -5539,17 +5551,17 @@ export const toolProfiles: ToolProfile[] = [
       },
       {
         plan: "Basic",
-        price: "Country-dependent; From $9/seat/month billed annually on captured page",
+        price: "$9/seat/month billed annually",
         details: "Per seat. Teams. Country-dependent",
       },
       {
         plan: "Standard",
-        price: "Country-dependent",
+        price: "$12/seat/month billed annually",
         details: "Per seat. Teams",
       },
       {
         plan: "Pro",
-        price: "Country-dependent",
+        price: "$19/seat/month billed annually",
         details: "Per seat. Advanced teams",
       },
       {
@@ -7008,6 +7020,7 @@ export const toolProfiles: ToolProfile[] = [
           teamPlan: "Business — US$250/year/person",
           enterprisePlan: "Contact sales",
           pricingVerified: "August 2026",
+          pricingNote: "U.S. annual list prices in USD; other markets, taxes and offers may differ.",
         },
       platform: { web: true, ios: true, android: true, apiAccess: true },
       quickFacts: {
@@ -7715,15 +7728,16 @@ export const toolProfiles: ToolProfile[] = [
       "Explore QuickBooks features, pricing, accounting use cases, pros and cons, alternatives, FAQs, and related Softbade finance resources.",
     canonicalUrl: "https://softbade.com/tools/quickbooks",
     websiteUrl: "https://quickbooks.intuit.com",
-    pricingSummary: "Some QuickBooks products/regions offer a free tier or free tools; core accounting plans are paid Simple Start / equivalent entry varies by country and current promotion Higher plans support multiple users/business features Enterprise exists as a separate product in some markets",
+    pricingSummary: "U.S. QuickBooks Online free tier and regular paid plans from US$38/month.",
     actionCard: {
       pricing: {
         freePlan: "Free — $0/month",
-        startingPrice: "Paid plans from $38/month · US",
-        monthlyBilling: "Simple Start — $38/month\nEssentials — $75/month\nPlus — $115/month\nAdvanced — $275/month",
+        startingPrice: "Paid plans from US$38/month",
+        monthlyBilling: "Simple Start US$38/month\nEssentials US$85/month\nPlus US$140/month\nAdvanced US$340/month",
         teamPlan: "Not available",
         enterprisePlan: "Separate QuickBooks Enterprise product",
-        pricingVerified: "August 2026",
+        pricingVerified: "December 2026",
+        pricingNote: "Regular U.S. prices in USD; eligible new customers may receive introductory discounts. Payroll, payments and add-ons may cost extra. Other countries have separate plans and terms.",
       },
       platform: { web: true, ios: true, android: true, apiAccess: true },
       quickFacts: {
@@ -7792,17 +7806,17 @@ export const toolProfiles: ToolProfile[] = [
       },
       {
         plan: "Essentials",
-        price: "$75/month",
+        price: "US$85/month",
         details: "US regular price. Temporary promotional discounts may apply.",
       },
       {
         plan: "Plus",
-        price: "$115/month",
+        price: "US$140/month",
         details: "US regular price. Temporary promotional discounts may apply.",
       },
       {
         plan: "Advanced",
-        price: "$275/month",
+        price: "US$340/month",
         details: "US regular price. Temporary promotional discounts may apply.",
       },
     ],
@@ -7956,15 +7970,16 @@ export const toolProfiles: ToolProfile[] = [
       "Explore Xero features, pricing, cloud accounting use cases, pros and cons, alternatives, FAQs, and related Softbade finance resources.",
     canonicalUrl: "https://softbade.com/tools/xero",
     websiteUrl: "https://www.xero.com",
-    pricingSummary: "No universal free core accounting plan; trial available Entry plan varies by country; official regional storefronts set local prices Standard / Premium support growing businesses Higher products/services vary by market",
+    pricingSummary: "U.S. Early US$27, Growing US$59 and Established US$97 per month.",
     actionCard: {
       pricing: {
         freePlan: "No — trial / promotions available",
-        startingPrice: "From $25/month · US",
-        monthlyBilling: "Early — $25/month\nGrowing — $55/month\nEstablished — $90/month",
+        startingPrice: "Early — US$27/month",
+        monthlyBilling: "Early US$27/month\nGrowing US$59/month\nEstablished US$97/month",
         teamPlan: "Not available",
         enterprisePlan: "Not available",
-        pricingVerified: "August 2026",
+        pricingVerified: "December 2026",
+        pricingNote: "U.S. regular prices in USD, excluding tax. Eligible U.S. new customers may receive introductory discounts. Payroll, optional add-ons and some payment fees are charged separately.",
       },
       platform: { web: true, ios: true, android: true, apiAccess: true },
       quickFacts: {
@@ -8023,17 +8038,17 @@ export const toolProfiles: ToolProfile[] = [
     pricing: [
       {
         plan: "Early",
-        price: "$25/month",
+        price: "US$27/month",
         details: "US regular price. Promotional introductory pricing may apply to eligible new customers.",
       },
       {
         plan: "Growing",
-        price: "$55/month",
+        price: "US$59/month",
         details: "US regular price. Promotional introductory pricing may apply to eligible new customers.",
       },
       {
         plan: "Established",
-        price: "$90/month",
+        price: "US$97/month",
         details: "US regular price. Promotional introductory pricing may apply to eligible new customers.",
       },
     ],
@@ -8078,6 +8093,7 @@ export const toolProfiles: ToolProfile[] = [
         teamPlan: "Not available",
         enterprisePlan: "Not available",
         pricingVerified: "August 2026",
+        pricingNote: "UK reference in GBP, excluding VAT. Sage Business Cloud Accounting (US) was retired; these UK subscriptions are not available as U.S. plans.",
       },
       platform: { web: true, ios: true, android: true, apiAccess: true },
       quickFacts: {
@@ -8182,16 +8198,17 @@ export const toolProfiles: ToolProfile[] = [
       "Explore Wave Accounting features, pricing, invoicing use cases, pros and cons, alternatives, FAQs, and related Softbade finance resources.",
     canonicalUrl: "https://softbade.com/tools/wave-accounting",
     websiteUrl: "https://www.waveapps.com",
-    pricingSummary: "Starter — $0 Pro — $19 USD/month or $190 USD/year; $25 CAD/month or $250 CAD/year Wave Advisors starts at $149/month",
+    pricingSummary: "Starter free; U.S. Pro US$19/month or US$190/year; Wave Advisors from $149/month.",
     actionCard: {
       pricing: {
           freePlan: "Starter — $0",
-          startingPrice: "Pro — $19 USD/month or $25 CAD/month",
-          annualBilling: "$190 USD/year or $250 CAD/year",
-          monthlyBilling: "$19 USD/month or $25 CAD/month",
+          startingPrice: "Pro — US$19/month",
+          annualBilling: "US$190/year",
+          monthlyBilling: "US$19/month",
           teamPlan: "Not available",
           enterprisePlan: "Not available",
-          pricingVerified: "August 2026",
+          pricingVerified: "December 2026",
+          pricingNote: "U.S. prices in USD are shown. Canadian Pro prices are CAD $25/month or CAD $250/year; payment and payroll terms vary by country.",
         },
       platform: { web: true, ios: true, android: true, apiAccess: false },
       quickFacts: {
@@ -8255,8 +8272,8 @@ export const toolProfiles: ToolProfile[] = [
       },
       {
         plan: "Pro",
-        price: "$19 USD/month; $25 CAD/month; $190 USD/year; $250 CAD/year",
-        details: "Plan. Small businesses. Region/currency specific",
+        price: "US$19/month or US$190/year",
+        details: "Small businesses. U.S. subscription.",
       },
       {
         plan: "Wave Advisors",
@@ -8406,15 +8423,16 @@ export const toolProfiles: ToolProfile[] = [
     seoTitle: "Claude Review: Features, Pricing, Use Cases, Pros, Cons, and Alternatives",
     metaDescription: "Explore Claude features, pricing, use cases, pros and cons, alternatives, FAQs, and related AI productivity workflows from Softbade.",
     websiteUrl: "https://claude.ai",
-    pricingSummary: "Free — $0 Pro — $20 monthly / $17 monthly equivalent with $200 billed upfront annually Team Standard $25 monthly / $20 annual; Premium $125 monthly / $100 annual Enterprise — $20/seat/month plus API usage, billed annually; tailored quote",
+    pricingSummary: "Free; Pro $20/month or $200/year; Max $100/month; Ultra $200/month; Team and Enterprise seat pricing.",
     pricing: {
       freePlan: "Free",
       startingPrice: "Pro — $20 monthly / $17 monthly equivalent with $200 billed upfront annually",
       annualBilling: "Pro $17/month equivalent, $200 upfront\nTeam Standard $20/seat\nPremium $100/seat annually",
-      monthlyBilling: "Pro $20\nMax $100 (5x) or $200 (20x)",
+      monthlyBilling: "Pro $20; Max $100; Ultra $200 per month",
       teamPlan: "Team Standard $25 monthly / $20 annual\nPremium $125 monthly / $100 annual",
-      enterprisePlan: "$20/seat/month plus API usage, billed annually; tailored quote",
-      pricingVerified: "August 2026",
+      enterprisePlan: "US$20/seat/month plus usage at API rates and tax, billed annually, minimum 20 seats",
+      pricingVerified: "December 2026",
+      pricingNote: "Published USD subscription rates exclude applicable tax. Some features, including Claude Duet, depend on billing country; actual usage charges and plan availability may vary.",
     },
     platform: { web: true, ios: true, android: true, apiAccess: true },
     company: "Anthropic PBC",
@@ -8453,14 +8471,14 @@ export const toolProfiles: ToolProfile[] = [
         details: "Per user. Individuals",
       },
       {
-        plan: "Max 5x",
+        plan: "Max",
         price: "$100/month",
-        details: "Per user. Power users. Max variant",
+        details: "Five times Pro usage limits; API credits and other benefits depend on the plan.",
       },
       {
-        plan: "Max 20x",
+        plan: "Ultra",
         price: "$200/month",
-        details: "Per user. Power users. Max variant",
+        details: "Higher usage limits than Max; additional API credits and account eligibility conditions.",
       },
       {
         plan: "Team Standard",
@@ -8474,8 +8492,8 @@ export const toolProfiles: ToolProfile[] = [
       },
       {
         plan: "Enterprise",
-        price: "Custom / $20 per seat + usage reference; Billed annually",
-        details: "Per seat + usage. Enterprise. Contact sales/tailored quote",
+        price: "US$20/seat/month plus usage at API rates, billed annually",
+        details: "Minimum 20 seats; taxes and usage charges are additional.",
       },
     ],
     alternatives: [
@@ -8500,14 +8518,15 @@ export const toolProfiles: ToolProfile[] = [
     seoTitle: "Gemini Review: Features, Pricing, Use Cases, Pros, Cons, and Alternatives",
     metaDescription: "Explore Google Gemini features, pricing, use cases, pros and cons, alternatives, FAQs, and AI workflow ideas from Softbade.",
     websiteUrl: "https://gemini.google.com",
-    pricingSummary: "Free Gemini access available Google AI paid plans (Plus / Pro / Ultra) are sold through Google One and localized Google Workspace / business AI offerings are separate Enterprise offerings are separate Google Workspace / Cloud products",
+    pricingSummary: "Free access; U.S. AI Plus US$4.99/month, Pro US$19.99/month, Ultra from US$99.99/month; separate Workspace and Cloud offers.",
       pricing: {
         freePlan: "Free",
-        startingPrice: "From $9.99/month · US reference",
-        monthlyBilling: "AI Plus — $9.99/month\nAI Pro — $19.99/month\nUS reference",
+        startingPrice: "Google AI Plus — US$4.99/month",
+        monthlyBilling: "Google AI Plus US$4.99/month\nGoogle AI Pro US$19.99/month\nGoogle AI Ultra 5x US$99.99/month\nGoogle AI Ultra 20x US$199.99/month",
         teamPlan: "Separate Google Workspace offering",
         enterprisePlan: "Google Workspace / Cloud — Contact sales",
-        pricingVerified: "August 2026",
+        pricingVerified: "December 2026",
+        pricingNote: "U.S. Google AI consumer subscription list prices in USD; Google One storage bundles, country availability, account eligibility, and local offers may differ.",
       },
     platform: { web: true, ios: true, android: true, apiAccess: true },
     company: "Google",
@@ -8542,18 +8561,18 @@ export const toolProfiles: ToolProfile[] = [
       },
       {
         plan: "Google AI Plus",
-        price: "$9.99/month (US reference)",
-        details: "Google One AI plan. Pricing and currency can be localized by market.",
+        price: "US$4.99/month",
+        details: "U.S. Google AI subscription with higher usage limits.",
       },
       {
         plan: "Google AI Pro",
-        price: "$19.99/month (US reference)",
+        price: "US$19.99/month",
         details: "Google One AI plan with higher Gemini limits and additional AI features. Pricing can be localized by market.",
       },
       {
         plan: "Google AI Ultra",
-        price: "Region-specific pricing",
-        details: "Higher-end Google AI plan. Use local Google One pricing where available.",
+        price: "US$99.99/month (5x) or US$199.99/month (20x)",
+        details: "Higher usage limits; selected Ultra tier determines access.",
       },
     ],
     alternatives: [
@@ -9582,13 +9601,16 @@ export const toolProfiles: ToolProfile[] = [
       tagline: "SEO platform for backlink analysis, keyword research, rank tracking, site auditing, and competitive intelligence.",
       description: "Ahrefs is an SEO platform for studying competitors, researching keywords, auditing websites, tracking rankings, and analyzing search visibility.",
       websiteUrl: "https://ahrefs.com",
-      pricingSummary: "Ahrefs Free — limited free access Starter — current official page can render local currency; captured official page showed £23/month Standard / Advanced serve teams and agencies Enterprise — captured official page £1,199/month with annual commitment",
+      pricingSummary: "Ahrefs Free; U.S. dollar rates from US$29/month; Enterprise custom.",
       pricing: {
         freePlan: "Ahrefs Free — limited free access",
-        startingPrice: "Region-specific pricing",
+        startingPrice: "Starter — US$29/month",
         teamPlan: "Standard / Advanced",
-        enterprisePlan: "captured official page £1,199/month with annual commitment",
-        pricingVerified: "August 2026",
+        enterprisePlan: "Custom pricing; contact sales",
+        pricingVerified: "December 2026",
+        monthlyBilling: "Starter US$29; Lite US$129; Standard US$249; Advanced US$449 per month",
+        annualBilling: "Lite, Standard and Advanced annual subscriptions include two months free; Starter is monthly only.",
+        pricingNote: "USD pricing selected on Ahrefs' official storefront; supported local billing currencies and taxes may change the amount.",
       },
       plans: [
         {
@@ -9598,28 +9620,28 @@ export const toolProfiles: ToolProfile[] = [
         },
         {
           plan: "Starter",
-          price: "£23/month on captured official locale; Annual option varies",
-          details: "Plan. Individuals. Localized storefront",
+          price: "US$29/month",
+          details: "Individuals; monthly subscription.",
         },
         {
           plan: "Lite",
-          price: "£99/month on captured locale; Annual savings available",
-          details: "Plan. Small businesses. Localized storefront",
+          price: "US$129/month",
+          details: "Small businesses; annual option available.",
         },
         {
           plan: "Standard",
-          price: "£199/month on captured locale; Annual savings available",
-          details: "Plan. Teams / agencies. Localized storefront",
+          price: "US$249/month",
+          details: "Teams and agencies; annual option available.",
         },
         {
           plan: "Advanced",
-          price: "£359/month on captured locale; Annual savings available",
-          details: "Plan. Advanced teams. Localized storefront",
+          price: "US$449/month",
+          details: "Advanced teams; annual option available.",
         },
         {
           plan: "Enterprise",
-          price: "£1,199/month on captured locale; Annual commitment",
-          details: "Plan. Enterprise. Localized storefront",
+          price: "Contact sales",
+          details: "Custom enterprise terms.",
         },
       ],
       company: "Ahrefs",
@@ -9683,9 +9705,10 @@ export const toolProfiles: ToolProfile[] = [
         startingPrice: "Basic — $49/month or $358.80/year",
         annualBilling: "Basic $358.80/year ($29.90/month equivalent)\nPremium $538.80 ($44.90)\nAgency $1,078.80 ($89.90)",
         monthlyBilling: "Basic $49\nPremium $69\nAgency $129",
-        teamPlan: "Region-specific pricing",
+        teamPlan: "Premium and Agency are team-oriented tiers",
         enterprisePlan: "Not available",
         pricingVerified: "August 2026",
+        pricingNote: "Published dollar subscription rates; local offers, currency and checkout prices may differ.",
       },
       plans: [
         {
@@ -9945,6 +9968,7 @@ export const toolProfiles: ToolProfile[] = [
         teamPlan: "Advanced",
         enterprisePlan: "Custom pricing",
         pricingVerified: "August 2026",
+        pricingNote: "USD subscription rates are shown for the specified brand counts. Local currency, applicable VAT and selected add-ons can change the price.",
       },
       plans: [
         {
@@ -11722,27 +11746,30 @@ export const toolProfiles: ToolProfile[] = [
     {
       slug: "adobe-express",
       pricing: {
-        freePlan: "Adobe Express Free — $0/local equivalent; no credit card required",
-        startingPrice: "Region-specific pricing",
-        teamPlan: "Region-specific pricing",
+        freePlan: "Adobe Express Free — US$0; no credit card required",
+        startingPrice: "Premium — US$9.99/month",
+        teamPlan: "Teams — US$7.99/license/month; annual subscription, minimum two seats",
         enterprisePlan: "Contact sales",
-        pricingVerified: "August 2026",
+        pricingVerified: "December 2026",
+        monthlyBilling: "Premium US$9.99/month",
+        annualBilling: "Teams regular US$7.99/license/month on annual subscription, billed monthly.",
+        pricingNote: "U.S. list prices in USD; Teams promotional eligibility, taxes, and local checkout prices vary. The Teams discount applies to the first year only.",
       },
       plans: [
         {
           plan: "Adobe Express Free",
-          price: "$0 / local equivalent",
+          price: "US$0",
           details: "Per user. Individuals. Free to use; no card required",
         },
         {
           plan: "Adobe Express Premium",
-          price: "Localized; A$14.29/month incl. GST in researched locale; No annual commitment in researched locale",
-          details: "Per user. Individuals. 250 generative credits/month; region-dependent",
+          price: "US$9.99/month",
+          details: "Per user. Individuals. 250 generative credits/month.",
         },
         {
           plan: "Adobe Express for teams",
-          price: "Localized / licensed pricing; Localized",
-          details: "Per license. Small / midsize organizations. Business plan",
+          price: "US$7.99/license/month, annual billed monthly",
+          details: "Minimum two seats. Eligible first-year promotion US$4.99/license/month; regular rate applies after the first year.",
         },
         {
           plan: "Adobe Express for enterprise",
@@ -12438,16 +12465,19 @@ export const toolProfiles: ToolProfile[] = [
       slug: "stripe",
       pricing: {
         freePlan: "No subscription fee",
-        startingPrice: "Usage-based pricing\nRegion-specific",
+        startingPrice: "2.9% + US$0.30 per successful domestic card transaction",
+        monthlyBilling: "No monthly subscription for standard payments.",
+        annualBilling: "No subscription for standard payments.",
         teamPlan: "Usage-based pricing",
         enterprisePlan: "Custom pricing",
-        pricingVerified: "August 2026",
+        pricingVerified: "December 2026",
+        pricingNote: "U.S. domestic card fees in USD. International cards, currency conversion, other payment methods, additional services and non-U.S. accounts have separate fees.",
       },
       plans: [
         {
           plan: "Standard Payments",
-          price: "No monthly subscription; transaction fees vary by country",
-          details: "Transaction fee. Businesses. Use local Stripe fee schedule",
+          price: "2.9% + US$0.30 per successful domestic card transaction",
+          details: "U.S. standard domestic card rate. No monthly subscription fee for standard payments; other payment methods and services have separate fees.",
         },
         {
           plan: "Custom pricing",
@@ -12614,23 +12644,24 @@ export const toolProfiles: ToolProfile[] = [
     {
       slug: "airwallex",
       pricing: {
-        freePlan: "Explore can be Free/$0 in some markets; inclusions and conditions vary by country",
-        startingPrice: "US current: Explore $0\nGrow $12/active spend user/month + platform fee based on team size",
-        monthlyBilling: "US: Explore $0\nGrow $12/user/month + platform fee\nAccelerate custom\nOther markets vary",
-        teamPlan: "Region-specific pricing",
+        freePlan: "U.S. Explore — US$0 monthly account fee; up to 10 free Spend users",
+        startingPrice: "U.S. Explore US$0; Grow US$12/active Spend user/month plus platform fee",
+        monthlyBilling: "Explore US$0; Grow US$12/active Spend user/month plus platform fee; Accelerate custom",
+        teamPlan: "Grow and Accelerate",
         enterprisePlan: "Custom pricing",
-        pricingVerified: "August 2026",
+        pricingVerified: "December 2026",
+        pricingNote: "U.S. account pricing in USD. FX, transfers, payment processing and other transaction charges may apply; fees and included users vary by market.",
       },
       plans: [
         {
           plan: "Explore - US",
-          price: "$0/user/month in US plan structure",
-          details: "Plan. Businesses. US pricing; up to included spend users",
+          price: "US$0 monthly account fee",
+          details: "U.S. plan; up to 10 free Spend users. Transaction fees may apply.",
         },
         {
           plan: "Grow - US",
-          price: "$12/active spend user/month + platform fee; Contract terms vary",
-          details: "Per active spend user + platform. Growing businesses. US pricing; max 250 spend users",
+          price: "US$12/active Spend user/month plus platform fee",
+          details: "U.S. pricing; up to 250 active Spend users.",
         },
         {
           plan: "Accelerate - US",
@@ -12639,8 +12670,8 @@ export const toolProfiles: ToolProfile[] = [
         },
         {
           plan: "Other regions",
-          price: "Region-specific",
-          details: "Regional plan. Businesses. Currency/base fee differ by country",
+          price: "Local pricing by quote",
+          details: "Non-U.S. plans, fees and inclusions differ by country.",
         },
       ],
       name: "Airwallex",
@@ -12739,16 +12770,17 @@ export const toolProfiles: ToolProfile[] = [
       slug: "payhawk",
       pricing: {
         freePlan: "No universal free plan",
-        startingPrice: "Core modules are quote-based\nGrowth program starts £149/month for eligible UK/EEA small businesses",
+        startingPrice: "U.S. core modules — request a quote",
         teamPlan: "Modules and platform",
         enterprisePlan: "Custom pricing",
-        pricingVerified: "August 2026",
+        pricingVerified: "December 2026",
+        pricingNote: "U.S. pricing is quote-based. The Growth program is a separate UK/EEA offer for eligible new businesses with fewer than 10 employees and a single entity.",
       },
       plans: [
         {
           plan: "Growth program",
-          price: "From £149/month for eligible businesses; Typically annual/multi-year",
-          details: "Regional starter program. UK/EEA small businesses. Eligibility: single entity, <20 employees; optional trial for eligible users",
+          price: "UK/EEA only — from £149/month",
+          details: "Eligible new UK/EEA businesses, fewer than 10 employees, single entity; optional 7-day trial subject to eligibility.",
         },
         {
           plan: "Cards & Expenses",
@@ -12831,6 +12863,23 @@ export const toolProfiles: ToolProfile[] = [
   ),
 ];
 
+const approvedToolProfiles: ToolProfile[] = phase4Profiles;
+const approvedToolSlugs = new Set(approvedToolProfiles.map((tool) => tool.slug));
+
+export function isApprovedToolProfile(slug: string) {
+  return approvedToolSlugs.has(slug);
+}
+
+// Codeium is the former name of Windsurf. Retain its legacy record above and
+// resolve its URL to the canonical listing without counting it twice.
+const legacyToolAliases: Record<string, string> = { codeium: "windsurf" };
+
+export const toolProfiles: ToolProfile[] = [
+  ...existingToolProfiles.filter((tool) => !Object.hasOwn(legacyToolAliases, tool.slug)),
+  ...approvedToolProfiles,
+];
+
 export function getToolProfile(slug: string) {
-  return toolProfiles.find((tool) => tool.slug === slug);
+  const canonicalSlug = legacyToolAliases[slug] ?? slug;
+  return toolProfiles.find((tool) => tool.slug === canonicalSlug);
 }

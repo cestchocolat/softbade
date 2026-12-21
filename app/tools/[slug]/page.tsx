@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import ToolDetailTemplate from "../../../components/tools/ToolDetailTemplate";
 import { getToolProfile, toolProfiles } from "../toolData";
+import { getToolBreadcrumbs } from "../toolBreadcrumbs";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
 export function generateStaticParams() {
-  return toolProfiles.map((tool) => ({ slug: tool.slug }));
+  return [...toolProfiles.map((tool) => ({ slug: tool.slug })), { slug: "codeium" }];
 }
 
 function normalizeToolSlug(slug: string) {
@@ -64,7 +65,7 @@ function createToolSchema(tool: NonNullable<ReturnType<typeof getToolProfile>>) 
     operatingSystem: "Web",
     description: tool.metaDescription,
     url: tool.canonicalUrl,
-    image: tool.screenshots[0]?.image,
+    image: tool.screenshots[0] ? new URL(tool.screenshots[0].image, tool.canonicalUrl).href : undefined,
     offers: tool.pricing.map((plan) => ({
       "@type": "Offer",
       name: plan.plan,
@@ -95,7 +96,7 @@ function createBreadcrumbSchema(tool: NonNullable<ReturnType<typeof getToolProfi
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: tool.breadcrumbs.map((crumb, index) => ({
+    itemListElement: getToolBreadcrumbs(tool).map((crumb, index) => ({
       "@type": "ListItem",
       position: index + 1,
       name: crumb.label,

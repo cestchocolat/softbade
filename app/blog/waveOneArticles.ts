@@ -2,8 +2,19 @@ type EditorialLink = { label: string; href: string };
 
 type EditorialParagraph = { text: string; heading?: string; lead?: { label: string; href?: string } };
 
+export type EditorialVisual = {
+  type: "workflow" | "criteria";
+  caption: string;
+  items: { label: string; detail?: string }[];
+};
+
 export type EditorialBody = {
-  sections: { title: string; paragraphs: EditorialParagraph[] }[];
+  sections: {
+    title: string;
+    paragraphs: EditorialParagraph[];
+    visual?: EditorialVisual;
+    illustration?: { src: string; mobileSrc?: string; alt: string; caption: string; width: number; height: number };
+  }[];
   related: EditorialLink;
   relatedArticles: string[];
   sources: EditorialLink[];

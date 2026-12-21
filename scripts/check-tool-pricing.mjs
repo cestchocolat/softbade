@@ -4,6 +4,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
+import { createRequire } from "node:module";
 import readline from "node:readline/promises";
 import vm from "node:vm";
 import { google } from "googleapis";
@@ -561,12 +562,14 @@ async function loadToolProfiles() {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
       target: ts.ScriptTarget.ES2022,
+      esModuleInterop: true,
     },
   }).outputText;
-  const module = { exports: {} };
+  const toolModule = { exports: {} };
   const sandbox = {
-    module,
-    exports: module.exports,
+    module: toolModule,
+    exports: toolModule.exports,
+    require: createRequire(toolDataPath),
     console,
   };
 
@@ -575,11 +578,11 @@ async function loadToolProfiles() {
     timeout: 5000,
   });
 
-  if (!Array.isArray(module.exports.toolProfiles)) {
+  if (!Array.isArray(toolModule.exports.toolProfiles)) {
     throw new Error("Could not load exported toolProfiles from app/tools/toolData.ts");
   }
 
-  return module.exports.toolProfiles;
+  return toolModule.exports.toolProfiles;
 }
 
 function currentPricingFromProfile(profile) {

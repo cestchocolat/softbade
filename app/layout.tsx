@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://softbade.com"),
   title: "Softbade",
   description: "AI & SaaS Tools Directory",
   icons: {
@@ -36,7 +37,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body style={{ background: "#000", color: "#fff" }}>
+      <body>
         <Navbar />
         {children}
         <Footer />

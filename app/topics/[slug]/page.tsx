@@ -1,5 +1,6 @@
 import { defaultSocialImage } from "../../socialImage";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getArticlesForTopic,
@@ -64,9 +65,9 @@ export default async function TopicPage({ params }: PageProps) {
   return (
     <main className="blog-page">
       <nav className="article-meta seo-article-meta" aria-label="Breadcrumb">
-        <a href="/">Home</a>
+        <Link href="/">Home</Link>
         <span aria-hidden>/</span>
-        <a href="/blog">Topics</a>
+        <Link href="/blog">Topics</Link>
         <span aria-hidden>/</span>
         <span>{topic.title}</span>
       </nav>

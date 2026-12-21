@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { toolProfiles } from "../tools/toolData";
 
 function categoryCount(category: string) {
-  return `${toolProfiles.filter((tool) => tool.categories.includes(category)).length} Tools`;
+  return `${toolProfiles.filter((tool) => tool.categories[0] === category).length} Tools`;
 }
 
 const categories = [
@@ -240,11 +241,10 @@ function CategoryVisual({ type, accent }: { type: string; accent: string }) {
 export default function CategoriesHubPage() {
   return (
     <main
+      className="about-gradient-page"
       style={{
         minHeight: "100vh",
         padding: "72px 24px 88px",
-        background:
-          "radial-gradient(circle at top, rgba(79, 70, 229, 0.34), transparent 58%), #020617",
       }}
     >
       <style>{`
@@ -307,7 +307,7 @@ export default function CategoriesHubPage() {
           <p
             className="categories-hub-description"
             style={{
-              color: "#cbd5e1",
+              color: "var(--text-body)",
               fontSize: "16px",
               lineHeight: 1.75,
             }}
@@ -315,6 +315,9 @@ export default function CategoriesHubPage() {
             Browse curated software categories built around real workflows, from AI
             automation and marketing to productivity, CRM, design, and finance.
           </p>
+          <Link href="/tools" className="hero-main-btn" style={{ display: "inline-block", marginTop: "12px" }}>
+            Browse All {toolProfiles.length} Tools
+          </Link>
         </header>
 
         <section
@@ -392,7 +395,7 @@ export default function CategoriesHubPage() {
                 <p
                   style={{
                     margin: "14px 0 0",
-                    color: "#cbd5e1",
+                    color: "var(--text-body)",
                     fontSize: "14px",
                     lineHeight: 1.65,
                   }}
@@ -453,7 +456,7 @@ export default function CategoriesHubPage() {
             >
               Tool Discovery
             </p>
-            <h2 id="popular-tools-heading" style={{ margin: 0, fontSize: "clamp(28px, 4vw, 42px)" }}>
+            <h2 id="popular-tools-heading" style={{ margin: 0, fontSize: "clamp(26px, 3.5vw, 36px)" }}>
               Popular Tools
             </h2>
           </div>
@@ -494,7 +497,7 @@ export default function CategoriesHubPage() {
                   {tool.category}
                 </p>
                 <h3 style={{ margin: 0, fontSize: "18px" }}>{tool.name}</h3>
-                <p style={{ margin: "10px 0 16px", color: "#cbd5e1", fontSize: "14px", lineHeight: 1.6 }}>
+                <p style={{ margin: "10px 0 16px", color: "var(--text-body)", fontSize: "14px", lineHeight: 1.6 }}>
                   {tool.description}
                 </p>
                 <a href={tool.href} style={{ color: "#c4b5fd", fontSize: "14px", fontWeight: 800 }}>
@@ -506,7 +509,7 @@ export default function CategoriesHubPage() {
         </section>
 
         <section style={{ marginTop: "78px" }} aria-labelledby="trending-categories-heading">
-          <h2 id="trending-categories-heading" style={{ margin: "0 0 20px", fontSize: "clamp(28px, 4vw, 42px)" }}>
+          <h2 id="trending-categories-heading" style={{ margin: "0 0 20px", fontSize: "clamp(26px, 3.5vw, 36px)" }}>
             Trending Categories
           </h2>
           <div
@@ -541,10 +544,10 @@ export default function CategoriesHubPage() {
         </section>
 
         <section style={{ ...cardStyle, marginTop: "78px", padding: "30px" }}>
-          <h2 style={{ margin: 0, fontSize: "clamp(28px, 4vw, 42px)" }}>
+          <h2 style={{ margin: 0, fontSize: "clamp(26px, 3.5vw, 36px)" }}>
             Find the Right AI and SaaS Tools by Category
           </h2>
-          <p style={{ margin: "16px 0 0", color: "#cbd5e1", fontSize: "15px", lineHeight: 1.78 }}>
+          <p style={{ margin: "16px 0 0", color: "var(--text-body)", fontSize: "15px", lineHeight: 1.78 }}>
             Softbade organizes AI and SaaS tools into practical categories so users can
             discover, compare, and choose software faster. Start with the type of
             work you want to improve, then browse focused categories for automation,
@@ -552,7 +555,7 @@ export default function CategoriesHubPage() {
             is built around real workflows so professionals, creators, founders,
             marketers, and teams can quickly understand which tools fit their goals.
           </p>
-          <p style={{ margin: "16px 0 0", color: "#cbd5e1", fontSize: "15px", lineHeight: 1.78 }}>
+          <p style={{ margin: "16px 0 0", color: "var(--text-body)", fontSize: "15px", lineHeight: 1.78 }}>
             Use the Categories Hub to compare SEO tools, marketing automation
             platforms, CRM software, productivity tools, design tools, finance tools,
             AI writing software, and workflow automation platforms without sorting

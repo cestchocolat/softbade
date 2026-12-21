@@ -1,0 +1,832 @@
+{
+  "AI & Automation": {
+    "AI Writing": [
+      {
+        "name": "Jasper AI",
+        "slug": "jasper-ai",
+        "desc": "AI marketing platform with agents, brand intelligence, and content workflows for marketing teams."
+      },
+      {
+        "name": "JustDone",
+        "slug": "justdone",
+        "desc": "All-in-one AI workspace for writing, research, studying, originality checks, citations, and content improvement."
+      },
+      {
+        "name": "Writesonic",
+        "slug": "writesonic",
+        "desc": "AI search visibility, GEO, SEO, and content platform for tracking brand presence across AI search and creating optimized content."
+      },
+      {
+        "name": "Rytr",
+        "slug": "rytr",
+        "desc": "Lightweight AI writing assistant for quick copy, emails, posts, and content ideas."
+      },
+      {
+        "name": "Anyword",
+        "slug": "anyword",
+        "desc": "AI content platform that combines brand context, performance predictions, and A/B-tested marketing data to help teams create and improve content."
+      },
+      {
+        "name": "Frase",
+        "slug": "frase",
+        "desc": "AI-powered SEO and GEO content platform for research, writing, optimization, publishing, and AI visibility monitoring."
+      },
+      {
+        "name": "NeuronWriter",
+        "slug": "neuronwriter",
+        "desc": "Semantic SEO writing tool for content planning, optimization, and topical coverage."
+      },
+      {
+        "name": "INK FOR ALL",
+        "slug": "ink-for-all",
+        "desc": "AI writing and SEO optimization platform for content teams and creators."
+      },
+      {
+        "name": "Scalenut",
+        "slug": "scalenut",
+        "desc": "AI-powered SEO content platform for planning, writing, optimization, and content clusters."
+      },
+      {
+        "name": "Copysmith",
+        "slug": "copysmith",
+        "desc": "AI copywriting platform for ecommerce product content, ads, and catalog-scale copy."
+      }
+    ],
+    "AI Image / Video": [
+      {
+        "name": "Pictory",
+        "slug": "pictory",
+        "desc": "AI video creation tool for turning scripts, articles, and webinars into branded videos."
+      },
+      {
+        "name": "Fliki",
+        "slug": "fliki",
+        "desc": "AI text-to-video and text-to-speech platform for creators, marketers, and educators."
+      },
+      {
+        "name": "Synthesia",
+        "slug": "synthesia",
+        "desc": "AI avatar video platform for training, onboarding, product education, and enterprise communications."
+      },
+      {
+        "name": "VEED",
+        "slug": "veed",
+        "desc": "Online video editor with AI captions, recording, templates, and social publishing tools."
+      },
+      {
+        "name": "InVideo",
+        "slug": "invideo",
+        "desc": "AI video creation platform for ads, explainers, social videos, and marketing campaigns."
+      },
+      {
+        "name": "Wave.video",
+        "slug": "wave-video",
+        "desc": "Video marketing platform for creating, resizing, hosting, streaming, and repurposing branded videos."
+      },
+      {
+        "name": "Descript",
+        "slug": "descript",
+        "desc": "Text-based audio and video editor for podcasts, interviews, screen recordings, and creator workflows."
+      },
+      {
+        "name": "Simplified",
+        "slug": "simplified",
+        "desc": "All-in-one AI content platform for design, video, social media, and marketing workflows."
+      },
+      {
+        "name": "Midjourney",
+        "slug": "midjourney",
+        "desc": "AI image generation tool for high-quality concept art, brand visuals, campaigns, and creative exploration."
+      },
+      {
+        "name": "Leonardo AI",
+        "slug": "leonardo-ai",
+        "desc": "AI image and creative asset generation platform for design, game, product, and marketing visuals."
+      },
+      {
+        "name": "Ideogram",
+        "slug": "ideogram",
+        "desc": "AI image generator for graphics, typography, posters, logos, and text-rich visual concepts."
+      },
+      {
+        "name": "Runway",
+        "slug": "runway",
+        "desc": "AI creative suite for video generation, editing, image workflows, and multimedia production."
+      },
+      {
+        "name": "HeyGen",
+        "slug": "heygen",
+        "desc": "AI avatar video platform for presenter-led videos, localization, sales outreach, and training content."
+      },
+      {
+        "name": "ElevenLabs",
+        "slug": "elevenlabs",
+        "desc": "AI voice platform for realistic text-to-speech, voice cloning, dubbing, narration, and audio workflows."
+      }
+    ],
+    "Automation": [
+      {
+        "name": "Albato",
+        "slug": "albato",
+        "desc": "No-code automation platform for connecting apps, data, and business workflows."
+      },
+      {
+        "name": "Pabbly",
+        "slug": "pabbly",
+        "desc": "Business automation suite for workflows, subscriptions, forms, email, and app integrations."
+      },
+      {
+        "name": "Zapier",
+        "slug": "zapier",
+        "desc": "No-code automation platform for connecting apps, moving data, and automating business workflows."
+      },
+      {
+        "name": "ActivePieces",
+        "slug": "activepieces",
+        "desc": "Open-source automation platform for building app workflows, internal processes, and AI agents."
+      },
+      {
+        "name": "Tallyfy",
+        "slug": "tallyfy",
+        "desc": "Process management software for documenting, tracking, and automating repeatable business workflows."
+      },
+      {
+        "name": "n8n",
+        "slug": "n8n",
+        "desc": "Workflow automation platform for technical teams, app integrations, APIs, and self-hosted systems."
+      },
+      {
+        "name": "Cursor",
+        "slug": "cursor",
+        "desc": "AI code editor for writing, refactoring, debugging, and navigating software projects faster."
+      },
+      {
+        "name": "Windsurf",
+        "slug": "windsurf",
+        "desc": "AI coding environment for agentic development, code generation, refactoring, and project automation."
+      },
+      {
+        "name": "GitHub Copilot",
+        "slug": "github-copilot",
+        "desc": "AI pair programmer for code completion, chat, debugging, tests, and developer productivity."
+      },
+      {
+        "name": "Replit AI",
+        "slug": "replit-ai",
+        "desc": "AI coding assistant inside Replit for building, explaining, debugging, and deploying software projects."
+      },
+      {
+        "name": "Tabnine",
+        "slug": "tabnine",
+        "desc": "AI code assistant for secure code completion, team productivity, and privacy-conscious development."
+      },
+      {
+        "name": "Bolt",
+        "slug": "bolt",
+        "desc": "AI app builder for creating, editing, and launching web applications from natural language prompts."
+      },
+      {
+        "name": "v0",
+        "slug": "v0",
+        "desc": "AI UI generation tool for building React interfaces, components, and frontend prototypes from prompts."
+      }
+    ],
+    "AI Chatbots": [
+      {
+        "name": "ChatGPT",
+        "slug": "chatgpt",
+        "desc": "AI assistant for writing, research, coding, analysis, and everyday productivity."
+      },
+      {
+        "name": "Botpress",
+        "slug": "botpress",
+        "desc": "AI chatbot platform for building automated conversations, support flows, and business agents."
+      },
+      {
+        "name": "Chatbase",
+        "slug": "chatbase",
+        "desc": "AI chatbot builder for websites, support portals, documentation, and customer self-service."
+      },
+      {
+        "name": "Claude",
+        "slug": "claude",
+        "desc": "AI assistant for careful writing, document analysis, research, coding, and long-context work."
+      },
+      {
+        "name": "Gemini",
+        "slug": "gemini",
+        "desc": "Google's AI assistant for research, writing, productivity, multimodal prompts, and workspace tasks."
+      },
+      {
+        "name": "Perplexity",
+        "slug": "perplexity",
+        "desc": "AI answer engine for cited research, web discovery, summaries, and source-backed exploration."
+      },
+      {
+        "name": "Poe",
+        "slug": "poe",
+        "desc": "Multi-model AI chat platform for accessing different assistants, bots, and creator-built workflows."
+      },
+      {
+        "name": "Character AI",
+        "slug": "character-ai",
+        "desc": "AI character chat platform for roleplay, entertainment, tutoring, brainstorming, and conversational experiences."
+      },
+      {
+        "name": "HuggingChat",
+        "slug": "huggingchat",
+        "desc": "Open AI chat assistant connected to the Hugging Face ecosystem and open-source model community."
+      }
+    ]
+  },
+  "Marketing & SEO": {
+    "SEO Tools": [
+      {
+        "name": "SurferSEO",
+        "slug": "surferseo",
+        "desc": "Optimize on-page SEO content with data-driven briefs, scoring, and keyword guidance."
+      },
+      {
+        "name": "MarketMuse",
+        "slug": "marketmuse",
+        "desc": "Build content strategies with AI-driven topic modeling and competitive content insights."
+      },
+      {
+        "name": "Semrush",
+        "slug": "semrush",
+        "desc": "Research keywords, competitors, rankings, and SEO opportunities across digital marketing workflows."
+      },
+      {
+        "name": "Ahrefs",
+        "slug": "ahrefs",
+        "desc": "Analyze backlinks, keywords, rankings, content gaps, and technical SEO performance."
+      },
+      {
+        "name": "SE Ranking",
+        "slug": "se-ranking",
+        "desc": "Track rankings, audit websites, research competitors, and create SEO reports."
+      },
+      {
+        "name": "Mangools",
+        "slug": "mangools",
+        "desc": "Find keywords, analyze SERPs, monitor rankings, and review backlink opportunities."
+      },
+      {
+        "name": "Ubersuggest",
+        "slug": "ubersuggest",
+        "desc": "Discover keyword ideas, traffic estimates, content topics, and SEO audit insights."
+      },
+      {
+        "name": "Clearscope",
+        "slug": "clearscope",
+        "desc": "Optimize content briefs, search intent, topics, and AI visibility recommendations."
+      },
+      {
+        "name": "DashThis",
+        "slug": "dashthis",
+        "desc": "Create marketing dashboards and automated reports for SEO and campaign analytics."
+      }
+    ],
+    "Social Media / Ads / Automation": [
+      {
+        "name": "Publer",
+        "slug": "publer",
+        "desc": "Schedule, manage, and analyze social media posts across multiple platforms."
+      },
+      {
+        "name": "Ocoya",
+        "slug": "ocoya",
+        "desc": "Create social captions, visuals, and scheduled posts from one marketing workspace."
+      },
+      {
+        "name": "SocialBee",
+        "slug": "socialbee",
+        "desc": "Organize, recycle, and schedule social content for consistent audience engagement."
+      },
+      {
+        "name": "PromoRepublic",
+        "slug": "promorepublic",
+        "desc": "Manage social calendars, brand assets, and local marketing campaigns for teams."
+      },
+      {
+        "name": "Missinglettr",
+        "slug": "missinglettr",
+        "desc": "Turn blog posts into automated social campaigns for ongoing content promotion."
+      },
+      {
+        "name": "Sendible",
+        "slug": "sendible",
+        "desc": "Run agency social media management with publishing, collaboration, and analytics."
+      },
+      {
+        "name": "Buffer",
+        "slug": "buffer",
+        "desc": "Plan, schedule, publish, and analyze social media content across marketing channels."
+      },
+      {
+        "name": "Hootsuite",
+        "slug": "hootsuite",
+        "desc": "Manage social publishing, engagement, analytics, listening, and team workflows."
+      },
+      {
+        "name": "Metricool",
+        "slug": "metricool",
+        "desc": "Schedule posts, analyze social performance, track competitors, and build reports."
+      },
+      {
+        "name": "Sprout Social",
+        "slug": "sprout-social",
+        "desc": "Manage social publishing, analytics, engagement, listening, and customer care workflows."
+      }
+    ],
+    "Email Marketing": [
+      {
+        "name": "GetResponse",
+        "slug": "getresponse",
+        "desc": "Build email campaigns, automation funnels, landing pages, and webinar workflows."
+      },
+      {
+        "name": "MailerLite",
+        "slug": "mailerlite",
+        "desc": "Create newsletters, automations, and landing pages for simple email marketing."
+      },
+      {
+        "name": "ConvertKit",
+        "slug": "convertkit",
+        "desc": "Grow creator audiences with email automation, segmentation, and digital product sales."
+      },
+      {
+        "name": "Systeme.io",
+        "slug": "systeme-io",
+        "desc": "Manage email marketing, funnels, courses, and automation from one platform."
+      },
+      {
+        "name": "ActiveCampaign",
+        "slug": "activecampaign",
+        "desc": "Automate customer journeys with email marketing, CRM, and lifecycle segmentation."
+      },
+      {
+        "name": "Mailchimp",
+        "slug": "mailchimp",
+        "desc": "Create email campaigns, manage audiences, automate journeys, and review performance."
+      },
+      {
+        "name": "Brevo",
+        "slug": "brevo",
+        "desc": "Run email, SMS, automation, CRM, and transactional messaging workflows."
+      },
+      {
+        "name": "Beehiiv",
+        "slug": "beehiiv",
+        "desc": "Publish newsletters, grow audiences, monetize subscribers, and track newsletter analytics."
+      },
+      {
+        "name": "Drip",
+        "slug": "drip",
+        "desc": "Automate ecommerce email campaigns, segmentation, customer journeys, and revenue tracking."
+      }
+    ]
+  },
+  "Productivity": {
+    "Workspace & Docs": [
+      {
+        "name": "Notion",
+        "slug": "notion",
+        "desc": "Organize documents, wikis, projects, and team knowledge in one flexible workspace."
+      },
+      {
+        "name": "Evernote",
+        "slug": "evernote",
+        "desc": "Capture notes, tasks, web clips, and research for searchable personal knowledge."
+      },
+      {
+        "name": "Mem",
+        "slug": "mem",
+        "desc": "Capture notes, search knowledge, and connect ideas with AI-powered organization."
+      },
+      {
+        "name": "Airtable",
+        "slug": "airtable",
+        "desc": "Organize data, workflows, automations, and lightweight team apps in flexible tables."
+      },
+      {
+        "name": "Coda",
+        "slug": "coda",
+        "desc": "Build collaborative docs, tables, automations, and team workflows in one workspace."
+      },
+      {
+        "name": "Slack",
+        "slug": "slack",
+        "desc": "Coordinate team conversations, channels, files, integrations, and workplace knowledge sharing."
+      },
+      {
+        "name": "Miro",
+        "slug": "miro",
+        "desc": "Collaborate on whiteboards, diagrams, workshops, planning, and visual team workflows."
+      },
+      {
+        "name": "Milanote",
+        "slug": "milanote",
+        "desc": "Plan creative projects with visual boards, notes, images, briefs, and research."
+      }
+    ],
+    "Project Management": [
+      {
+        "name": "ClickUp",
+        "slug": "clickup",
+        "desc": "Manage tasks, docs, goals, dashboards, and workflows for productive teams."
+      },
+      {
+        "name": "Monday.com",
+        "slug": "monday-com",
+        "desc": "Plan projects, automate work, and track team progress with visual dashboards."
+      },
+      {
+        "name": "Trello",
+        "slug": "trello",
+        "desc": "Visualize projects with simple Kanban boards for flexible task management."
+      },
+      {
+        "name": "Taskade",
+        "slug": "taskade",
+        "desc": "Manage tasks, mind maps, docs, AI workflows, and team collaboration."
+      },
+      {
+        "name": "Fellow",
+        "slug": "fellow",
+        "desc": "Run meetings with agendas, notes, action items, feedback, and follow-through."
+      }
+    ],
+    "Tasks & Planning": [
+      {
+        "name": "Todoist",
+        "slug": "todoist",
+        "desc": "Plan tasks, projects, and routines with lightweight personal productivity workflows."
+      },
+      {
+        "name": "Motion",
+        "slug": "motion",
+        "desc": "Plan tasks, calendars, projects, meetings, and focus time with AI scheduling."
+      },
+      {
+        "name": "Reclaim",
+        "slug": "reclaim",
+        "desc": "Automatically schedule tasks, habits, meetings, and focus time around your calendar."
+      },
+      {
+        "name": "Calendly",
+        "slug": "calendly",
+        "desc": "Automate scheduling links, availability, meeting routing, and team calendar workflows."
+      },
+      {
+        "name": "Sunsama",
+        "slug": "sunsama",
+        "desc": "Plan daily tasks, calendars, time blocks, and focused productivity routines."
+      }
+    ],
+    "Writing & Focus": [
+      {
+        "name": "Grammarly",
+        "slug": "grammarly",
+        "desc": "Improve writing clarity, grammar, tone, and productivity across business communication."
+      },
+      {
+        "name": "Otter",
+        "slug": "otter",
+        "desc": "Record, transcribe, summarize, and search meetings with AI meeting notes."
+      },
+      {
+        "name": "Fireflies.ai",
+        "slug": "fireflies-ai",
+        "desc": "Capture meeting recordings, transcripts, summaries, action items, and conversation insights."
+      },
+      {
+        "name": "Read AI",
+        "slug": "read-ai",
+        "desc": "Summarize meetings, capture transcripts, identify action items, and review meeting analytics."
+      }
+    ]
+  },
+  "CRM & Sales": {
+    "CRM (Pipeline & Deals)": [
+      {
+        "name": "HubSpot",
+        "slug": "hubspot",
+        "desc": "Manage contacts, sales pipelines, marketing campaigns, and customer relationships at scale."
+      },
+      {
+        "name": "Pipedrive",
+        "slug": "pipedrive",
+        "desc": "Track sales pipelines, prioritize deals, and help teams close opportunities faster."
+      },
+      {
+        "name": "Zoho CRM",
+        "slug": "zoho-crm",
+        "desc": "Run sales, marketing, automation, and customer data inside an affordable CRM suite."
+      },
+      {
+        "name": "Freshsales",
+        "slug": "freshsales",
+        "desc": "Manage leads, automate follow-ups, and score prospects for modern sales teams."
+      },
+      {
+        "name": "Close CRM",
+        "slug": "close-crm",
+        "desc": "Accelerate outbound sales with built-in calling, email, and lead tracking."
+      },
+      {
+        "name": "Keap",
+        "slug": "keap",
+        "desc": "Combine CRM, email automation, and follow-up workflows for small businesses."
+      },
+      {
+        "name": "Salesforce",
+        "slug": "salesforce",
+        "desc": "Manage enterprise sales pipelines, customer data, automation, analytics, and revenue operations."
+      },
+      {
+        "name": "Apollo",
+        "slug": "apollo",
+        "desc": "Find prospects, enrich leads, run sequences, and support outbound sales workflows."
+      },
+      {
+        "name": "Salesflare",
+        "slug": "salesflare",
+        "desc": "Track B2B pipelines, contacts, email activity, and follow-ups for small sales teams."
+      },
+      {
+        "name": "Copper CRM",
+        "slug": "copper-crm",
+        "desc": "Manage relationships, opportunities, tasks, and pipelines inside Google Workspace workflows."
+      },
+      {
+        "name": "Zendesk Sell",
+        "slug": "zendesk-sell",
+        "desc": "Track leads, deals, sales activity, forecasting, and customer context for sales teams."
+      },
+      {
+        "name": "Gong",
+        "slug": "gong",
+        "desc": "Analyze sales conversations, deal activity, coaching opportunities, and revenue insights."
+      },
+      {
+        "name": "Outreach",
+        "slug": "outreach",
+        "desc": "Run sales sequences, pipeline workflows, deal management, and revenue execution."
+      }
+    ],
+    "Live Chat (Lead Capture)": [
+      {
+        "name": "LiveChat",
+        "slug": "livechat",
+        "desc": "Convert website visitors into leads with real-time chat and support workflows."
+      },
+      {
+        "name": "Intercom",
+        "slug": "intercom",
+        "desc": "Capture leads, automate support, and manage customer conversations with live chat."
+      },
+      {
+        "name": "Drift",
+        "slug": "drift",
+        "desc": "Engage website visitors, route leads, and support conversational sales workflows."
+      }
+    ],
+    "Chatbot (Sales-first)": [
+      {
+        "name": "Tidio",
+        "slug": "tidio",
+        "desc": "Combine chatbots, live chat, and lead inboxes for ecommerce sales conversations."
+      },
+      {
+        "name": "ChatBot.com",
+        "slug": "chatbot-com",
+        "desc": "Create support and lead capture chatbots with templates and automation flows."
+      },
+      {
+        "name": "Lemlist",
+        "slug": "lemlist",
+        "desc": "Run personalized outbound campaigns, follow-ups, and lead generation sequences."
+      },
+      {
+        "name": "Instantly",
+        "slug": "instantly",
+        "desc": "Manage cold email campaigns, lead lists, inbox rotation, and reply tracking."
+      },
+      {
+        "name": "Reply.io",
+        "slug": "reply-io",
+        "desc": "Automate multichannel outreach, email sequences, tasks, and sales follow-up workflows."
+      }
+    ]
+  },
+  "Design & Creative": {
+    "Graphic & UI Design": [
+      {
+        "name": "Canva",
+        "slug": "canva",
+        "desc": "Create brand graphics, presentations, and marketing visuals for teams and creators."
+      },
+      {
+        "name": "Figma",
+        "slug": "figma",
+        "desc": "Design interfaces, prototypes, and collaborative product workflows in real time."
+      },
+      {
+        "name": "Envato Elements",
+        "slug": "envato-elements",
+        "desc": "Access design assets, templates, fonts, mockups, and creative resources by subscription."
+      },
+      {
+        "name": "Placeit",
+        "slug": "placeit",
+        "desc": "Generate mockups, brand visuals, and video intros without advanced design skills."
+      },
+      {
+        "name": "Adobe Firefly",
+        "slug": "adobe-firefly",
+        "desc": "Generate images, text effects, and creative assets for Adobe design workflows."
+      },
+      {
+        "name": "Krea",
+        "slug": "krea",
+        "desc": "Create, enhance, and iterate on AI images and visual concepts quickly."
+      },
+      {
+        "name": "Recraft",
+        "slug": "recraft",
+        "desc": "Generate brand visuals, vector art, illustrations, icons, and marketing graphics."
+      },
+      {
+        "name": "Freepik AI",
+        "slug": "freepik-ai",
+        "desc": "Create AI images, templates, mockups, and design assets from Freepik workflows."
+      },
+      {
+        "name": "Adobe Express",
+        "slug": "adobe-express",
+        "desc": "Design social graphics, videos, templates, brand assets, and marketing content."
+      },
+      {
+        "name": "VistaCreate",
+        "slug": "vistacreate",
+        "desc": "Create social media graphics, animations, brand visuals, and marketing templates."
+      },
+      {
+        "name": "Creatopy",
+        "slug": "creatopy",
+        "desc": "Scale ad creatives, brand templates, campaign production, and design collaboration."
+      },
+      {
+        "name": "Remove.bg",
+        "slug": "remove-bg",
+        "desc": "Remove image backgrounds for product photos, portraits, and ecommerce visuals."
+      },
+      {
+        "name": "PhotoRoom",
+        "slug": "photoroom",
+        "desc": "Edit product photos, remove backgrounds, and create ecommerce visuals with AI."
+      },
+      {
+        "name": "Pixlr",
+        "slug": "pixlr",
+        "desc": "Edit photos, create graphics, use templates, and apply AI visual tools online."
+      },
+      {
+        "name": "Spline",
+        "slug": "spline",
+        "desc": "Create interactive 3D scenes, product visuals, and web design experiences."
+      },
+      {
+        "name": "Framer",
+        "slug": "framer",
+        "desc": "Design and publish responsive websites, landing pages, CMS content, and interactions."
+      },
+      {
+        "name": "LottieFiles",
+        "slug": "lottiefiles",
+        "desc": "Create, manage, preview, and share lightweight Lottie animations for products."
+      },
+      {
+        "name": "Visme",
+        "slug": "visme",
+        "desc": "Create presentations, infographics, reports, social graphics, and branded visuals."
+      }
+    ],
+    "Video & Motion": [
+      {
+        "name": "Motion Array",
+        "slug": "motion-array",
+        "desc": "Download video templates, presets, stock assets, and motion graphics for production."
+      },
+      {
+        "name": "Storyblocks",
+        "slug": "storyblocks",
+        "desc": "Find stock video, audio, and motion assets for creative production teams."
+      },
+      {
+        "name": "Kapwing",
+        "slug": "kapwing",
+        "desc": "Edit, subtitle, resize, and repurpose videos for social and marketing channels."
+      }
+    ]
+  },
+  "Finance Tools": {
+    "Accounting & Bookkeeping": [
+      {
+        "name": "QuickBooks",
+        "slug": "quickbooks",
+        "desc": "Manage accounting, invoicing, expenses, payroll, and financial reporting for businesses."
+      },
+      {
+        "name": "FreshBooks",
+        "slug": "freshbooks",
+        "desc": "Create invoices, track expenses, and manage client payments for freelancers."
+      },
+      {
+        "name": "Xero",
+        "slug": "xero",
+        "desc": "Run cloud accounting, bank reconciliation, invoicing, and reporting for small businesses."
+      },
+      {
+        "name": "Sage Accounting",
+        "slug": "sage-accounting",
+        "desc": "Manage business accounting, compliance, reporting, and cash flow with structured tools."
+      },
+      {
+        "name": "Wave Accounting",
+        "slug": "wave-accounting",
+        "desc": "Handle simple accounting, invoicing, and receipts for small business owners."
+      },
+      {
+        "name": "Gusto",
+        "slug": "gusto",
+        "desc": "Manage payroll, benefits, HR workflows, onboarding, and small business team operations."
+      },
+      {
+        "name": "Mercury",
+        "slug": "mercury",
+        "desc": "Manage business accounts, cards, payments, treasury workflows, and startup finance."
+      },
+      {
+        "name": "BILL",
+        "slug": "bill",
+        "desc": "Automate accounts payable, receivable, bill payments, approvals, and vendor workflows."
+      },
+      {
+        "name": "Melio",
+        "slug": "melio",
+        "desc": "Manage vendor payments, invoices, approvals, and cash flow timing for small businesses."
+      }
+    ],
+    "Payments & Transfers": [
+      {
+        "name": "Stripe",
+        "slug": "stripe",
+        "desc": "Accept online payments, manage subscriptions, billing, checkout, and payouts."
+      },
+      {
+        "name": "Paddle",
+        "slug": "paddle",
+        "desc": "Manage SaaS payments, subscriptions, checkout, tax, billing, and merchant-of-record workflows."
+      },
+      {
+        "name": "Deel",
+        "slug": "deel",
+        "desc": "Hire, pay, and manage global teams with payroll and contractor payment workflows."
+      },
+      {
+        "name": "Remote",
+        "slug": "remote",
+        "desc": "Manage international hiring, payroll, contractor workflows, compliance, and employee operations."
+      },
+      {
+        "name": "Airwallex",
+        "slug": "airwallex",
+        "desc": "Handle global payments, business accounts, cards, and multi-currency finance workflows."
+      }
+    ],
+    "Expense Management": [
+      {
+        "name": "Expensify",
+        "slug": "expensify",
+        "desc": "Track expenses, scan receipts, and automate reimbursement workflows for teams."
+      },
+      {
+        "name": "Ramp",
+        "slug": "ramp",
+        "desc": "Manage corporate cards, expenses, bill pay, procurement, and finance automation."
+      },
+      {
+        "name": "Brex",
+        "slug": "brex",
+        "desc": "Control corporate cards, expenses, travel, reimbursements, budgets, and approvals."
+      },
+      {
+        "name": "Payhawk",
+        "slug": "payhawk",
+        "desc": "Manage company cards, expenses, accounts payable, approvals, and spend controls."
+      }
+    ]
+  }
+}

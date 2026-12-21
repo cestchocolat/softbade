@@ -1,43 +1,25 @@
-export default function AllCategoriesPage() {
-  const cats = [
-    { name: "AI & Automation", slug: "ai-automation", tone: "sft-tone-ai" },
-    { name: "Marketing & SEO", slug: "marketing-seo", tone: "sft-tone-mkt" },
-    { name: "Productivity", slug: "productivity", tone: "sft-tone-pro" },
-    { name: "CRM & Sales", slug: "crm-sales", tone: "sft-tone-crm" },
-    { name: "Design & Creative", slug: "design-creative", tone: "sft-tone-des" },
-    { name: "Finance Tools", slug: "finance-tools", tone: "sft-tone-fin" },
-    
-  ];
+import type { Metadata } from "next";
+import ToolDirectory from "../../components/tools/ToolDirectory";
+import { getAllToolDirectory } from "./directoryData";
 
+export const metadata: Metadata = {
+  title: "Explore AI & SaaS Tools",
+  description: "Browse and search Softbade’s curated AI and SaaS software directory by category.",
+  alternates: { canonical: "https://softbade.com/tools" },
+};
+
+export default function ToolsPage() {
   return (
-    <main className="sft-cats">
-      <header className="sft-cats__header">
-        <h1 className="sft-cats__title">Explore Categories</h1>
-        <p className="sft-cats__sub">
-          Curated AI & SaaS tools—pick a category to start.
+    <main className="landing tools-directory-page">
+      <section className="hero-full" style={{ marginTop: "10px" }}>
+        <h1 className="hero-main">
+          <span className="hero-main-highlight">Explore Tools</span>
+        </h1>
+        <p className="hero-sub" style={{ maxWidth: "720px" }}>
+          Discover AI and SaaS tools across automation, marketing, productivity, CRM, design, and finance.
         </p>
-      </header>
-
-      <section className="sft-cats__grid">
-        {cats.map((c) => (
-          <a
-            key={c.slug}
-            href={`/categories/${c.slug}`}
-            className={`sft-card ${c.tone}`}
-          >
-            <div className="sft-card__inner">
-              <h2 className="sft-card__title">{c.name}</h2>
-
-              <div className="sft-card__footer">
-                <span className="sft-card__hint">Explore</span>
-                <span className="sft-card__arrow" aria-hidden>
-                  →
-                </span>
-              </div>
-            </div>
-          </a>
-        ))}
       </section>
+      <ToolDirectory groups={getAllToolDirectory()} />
     </main>
   );
 }

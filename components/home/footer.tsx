@@ -30,7 +30,7 @@ const footerColumns = [
 ];
 
 const linkStyle = {
-  color: "#cbd5e1",
+  color: "var(--text-body)",
   fontSize: "14px",
   lineHeight: 1.45,
   textDecoration: "none",
@@ -45,8 +45,8 @@ export default function Footer() {
         padding: "42px 24px 28px",
         borderTop: "1px solid rgba(148, 163, 184, 0.22)",
         background:
-          "linear-gradient(180deg, rgba(2, 6, 23, 0.92), rgba(2, 6, 23, 1))",
-        color: "#ffffff",
+          "var(--tool-detail-footer-background, linear-gradient(180deg, rgba(2, 6, 23, 0.92), rgba(2, 6, 23, 1)))",
+        color: "var(--text-body)",
       }}
     >
       <div style={{ maxWidth: "1120px", margin: "0 auto" }}>
@@ -58,14 +58,14 @@ export default function Footer() {
           }}
         >
           <div>
-            <h2 style={{ margin: 0, color: "#ffffff", fontSize: "24px" }}>
+            <h2 style={{ margin: 0, fontSize: "24px" }}>
               Softbade
             </h2>
             <p
               style={{
                 maxWidth: "360px",
                 margin: "14px 0 0",
-                color: "#cbd5e1",
+                color: "var(--text-body)",
                 fontSize: "14px",
                 lineHeight: 1.72,
               }}
@@ -80,9 +80,7 @@ export default function Footer() {
               <h3
                 style={{
                   margin: 0,
-                  color: "#ffffff",
                   fontSize: "13px",
-                  fontWeight: 800,
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
                 }}
@@ -113,9 +111,7 @@ export default function Footer() {
             <h3
               style={{
                 margin: 0,
-                color: "#ffffff",
                 fontSize: "13px",
-                fontWeight: 800,
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
               }}
@@ -142,8 +138,8 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <p style={{ margin: "16px 0 0", color: "#94a3b8", fontSize: "13px", lineHeight: 1.6 }}>
-              <a href="mailto:hello@softbade.com" style={{ ...linkStyle, color: "#94a3b8", fontSize: "13px" }}>
+            <p style={{ margin: "16px 0 0", color: "var(--text-secondary)", fontSize: "13px", lineHeight: 1.6 }}>
+              <a href="mailto:hello@softbade.com" style={{ ...linkStyle, color: "var(--text-secondary)", fontSize: "13px" }}>
                 hello@softbade.com
               </a>
             </p>
@@ -155,7 +151,7 @@ export default function Footer() {
             marginTop: "34px",
             padding: "20px 0 0",
             borderTop: "1px solid rgba(148, 163, 184, 0.16)",
-            color: "#94a3b8",
+            color: "var(--text-secondary)",
             fontSize: "13px",
           }}
         >

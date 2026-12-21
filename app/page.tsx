@@ -1,4 +1,5 @@
 
+import Link from "next/link";
 import { categoryHubArticles } from "./blog/categories";
 
 // app/page.tsx
@@ -105,7 +106,7 @@ export default function Home() {
         <a href={categoryHref} className="category-count" style={{ display: "inline-block", textDecoration: "none" }}>
           {blogCategoryLabels[article.categoryHub] ?? article.categoryHub}
         </a>
-        <p style={{ margin: "0 0 10px", color: "#94a3b8", fontSize: "12px", lineHeight: 1.5 }}>
+        <p style={{ margin: "0 0 10px", color: "var(--text-secondary)", fontSize: "12px", lineHeight: 1.5 }}>
           {article.date} • {article.readTime}
         </p>
         <a href={articleHref} className="info-text" style={{ display: "block", textDecoration: "none" }}>
@@ -120,9 +121,9 @@ export default function Home() {
 
   </div>
   <div style={{ marginTop: "28px", textAlign: "center" }}>
-    <a href="/blog" className="hero-main-btn">
+    <Link href="/blog" className="hero-main-btn">
       View all articles
-    </a>
+    </Link>
   </div>
 </section>
 
@@ -198,14 +199,12 @@ export default function Home() {
       margin: "0 auto",
     }}
   >
-    <p style={{ marginBottom: "12px", color: "white" }}>Explore Tools by Category</p>
+    <p style={{ marginBottom: "12px", color: "var(--text-secondary)" }}>Explore Tools by Category</p>
 
     <h2
       style={{
         marginBottom: "16px",
-        color: "white",
         fontSize: "32px",
-        fontWeight: 700,
       }}
     >
       Browse curated AI and SaaS tools across automation, marketing, productivity,

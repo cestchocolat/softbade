@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
 import { articles, getArticle, type Article } from "../articles";
+import { EditorialGraphic } from "../EditorialGraphic";
+import { editorialCategorySlug } from "../editorialArticles";
 import { getToolProfile } from "../../tools/toolData";
 import {
   getArticlesForTopic,
@@ -26,6 +30,29 @@ function EditorialContent({ article }: { article: Article }) {
       {editorial.sections.map((section, index) => (
         <section key={section.title} id={`editorial-${index + 1}`}>
           <h2>{section.title}</h2>
+          {section.illustration && (
+            <figure className="editorial-illustration">
+              <picture>
+                {section.illustration.mobileSrc && (
+                  <source
+                    srcSet={`${section.illustration.mobileSrc} 768w, ${section.illustration.src} ${section.illustration.width}w`}
+                    sizes="(max-width: 940px) calc(100vw - 40px), 900px"
+                    type="image/webp"
+                  />
+                )}
+                <Image
+                  src={section.illustration.src}
+                  alt={section.illustration.alt}
+                  width={section.illustration.width}
+                  height={section.illustration.height}
+                  loading="lazy"
+                  unoptimized
+                />
+              </picture>
+              <figcaption>{section.illustration.caption}</figcaption>
+            </figure>
+          )}
+          {section.visual?.type === "workflow" && <EditorialGraphic visual={section.visual} />}
           {section.paragraphs.map(({ lead, text, heading }) => (
             <div className={section.title === "Step-by-step workflow" && heading ? "article-step" : undefined} key={text}>
               {heading && <h3>{heading}</h3>}
@@ -33,7 +60,7 @@ function EditorialContent({ article }: { article: Article }) {
               {lead && (
                 <strong>
                   {lead.href
-                    ? <a className="underline underline-offset-4" href={lead.href}>{lead.label}</a>
+                    ? <a href={lead.href}>{lead.label}</a>
                     : lead.label}
                 </strong>
               )}
@@ -41,14 +68,15 @@ function EditorialContent({ article }: { article: Article }) {
               </p>
             </div>
           ))}
+          {section.visual?.type === "criteria" && <EditorialGraphic visual={section.visual} />}
         </section>
       ))}
       <section id="editorial-sources">
         <h2>Sources and further reading</h2>
         <ul>
-          {editorial.sources.map((source) => <li key={source.href}><a className="underline underline-offset-4" href={source.href}>{source.label}</a></li>)}
-          {editorial.extraTools.map((tool) => <li key={tool.href}><a className="underline underline-offset-4" href={tool.href}>{tool.label} on Softbade</a></li>)}
-          <li><a className="underline underline-offset-4" href={editorial.related.href}>{editorial.related.label}</a></li>
+          {editorial.sources.map((source) => <li key={source.href}><a href={source.href}>{source.label}</a></li>)}
+          {editorial.extraTools.map((tool) => <li key={tool.href}><a href={tool.href}>{tool.label} on Softbade</a></li>)}
+          <li><a href={editorial.related.href}>{editorial.related.label}</a></li>
         </ul>
       </section>
     </>
@@ -94,7 +122,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: article.seoTitle,
     description: article.metaDescription,
+    alternates: { canonical: `https://softbade.com/blog/${article.slug}` },
     openGraph: {
+      url: `https://softbade.com/blog/${article.slug}`,
       title: article.seoTitle,
       description: article.metaDescription,
       type: "article",
@@ -150,15 +180,15 @@ export default async function ArticlePage({ params }: PageProps) {
     : topicArticles.length > 0 ? topicArticles : related;
 
   return (
-    <main className="blog-page">
+    <main className="blog-page blog-content-page">
       <article className="seo-article">
-        <a href="/blog" className="blog-back-link">
+        <Link href="/blog" className="blog-back-link">
           Back to Blog
-        </a>
+        </Link>
 
         <header className="seo-article-hero">
           <div className="article-meta seo-article-meta">
-            <a href={article.editorial ? "/blog/tool-roundups" : primaryTopic ? `/topics/${primaryTopic.slug}` : "/blog"}>{article.category}</a>
+            <a href={article.editorial ? `/blog/${editorialCategorySlug(article.category)}` : primaryTopic ? `/topics/${primaryTopic.slug}` : "/blog"}>{article.category}</a>
             <time dateTime={article.dateTime}>{article.date}</time>
           </div>
 

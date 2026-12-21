@@ -1,10 +1,12 @@
+import Link from "next/link";
+
 export default function Navbar() {
   return (
     <header className="nav-shell">
       <div className="nav-inner">
         {/* LEFT: LOGO */}
         <div className="nav-left">
-          <a href="/" className="nav-logo" aria-label="Softbade home">
+          <Link href="/" className="nav-logo" aria-label="Softbade home">
             <img
               src="/softbade-navbar-logo.png"
               alt=""
@@ -13,17 +15,17 @@ export default function Navbar() {
             <span className="nav-logo-wordmark">
               Softbade<span className="nav-logo-dot">.</span>
             </span>
-          </a>
+          </Link>
         </div>
 
         {/* CENTER: LINKS */}
         <nav className="nav-center">
-          <a href="/" className="nav-link">
+          <Link href="/" className="nav-link">
             Home
-          </a>
-          <a href="/blog" className="nav-link">
+          </Link>
+          <Link href="/blog" className="nav-link">
             Blog
-          </a>
+          </Link>
           <a href="/about" className="nav-link">
             About
           </a>

@@ -1,5 +1,6 @@
 import { categoryHubArticles, type CategoryArticleInput } from "./categories";
-import { waveOneArticles, type EditorialBody } from "./waveOneArticles";
+import type { EditorialBody } from "./waveOneArticles";
+import { editorialArticles } from "./editorialArticles";
 
 export type Article = {
   slug: string;
@@ -733,7 +734,7 @@ export const articles: Article[] = [
     metrics: ["time to kickoff", "asset collection completion", "approval delays", "client satisfaction", "internal handoff quality"],
   },
   ...categoryHubArticles.map(buildCategoryArticle),
-  ...waveOneArticles.map((article) => ({
+  ...editorialArticles.map((article) => ({
     ...article,
     promise: article.excerpt,
     workflow: [],

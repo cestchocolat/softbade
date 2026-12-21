@@ -1,10 +1,10 @@
-import { waveOneArticles } from "./waveOneArticles";
+import { getEditorialCategoryArticles } from "./editorialArticles";
 
 export const blogCategories = [
   {
     title: "Tool Roundups",
     href: "/blog/tool-roundups",
-    count: `${8 + waveOneArticles.length} Articles`,
+    count: `${8 + getEditorialCategoryArticles("tool-roundups").length} Articles`,
     description:
       "Discover curated collections of the best AI and SaaS tools for content creation, marketing, productivity, business growth, and modern digital workflows.",
     image:
@@ -13,7 +13,7 @@ export const blogCategories = [
   {
     title: "Workflow Ideas",
     href: "/blog/workflow-ideas",
-    count: "8 Articles",
+    count: `${8 + getEditorialCategoryArticles("workflow-ideas").length} Articles`,
     description:
       "Explore practical workflows that combine AI tools, automation platforms, and SaaS products to save time, reduce manual work, and improve team efficiency.",
     image:
@@ -22,7 +22,7 @@ export const blogCategories = [
   {
     title: "Updates & Insights",
     href: "/blog/updates-insights",
-    count: "8 Articles",
+    count: `${8 + getEditorialCategoryArticles("updates-insights").length} Articles`,
     description:
       "Stay informed with the latest AI product launches, feature updates, industry trends, and SaaS news that matter for modern teams and growing businesses.",
     image:
